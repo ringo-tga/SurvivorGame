@@ -3,6 +3,7 @@ using UnityEngine;
 public class PlayerHealth : MonoBehaviour
 {
     [SerializeField] private int maxHp = 100;
+    [SerializeField] private GameOverUI gameOverUI;
     private int hp;
 
     void Start()
@@ -20,7 +21,7 @@ public class PlayerHealth : MonoBehaviour
             if (hp <= 0)
             {
                 Debug.Log("Game Over");
-                Time.timeScale = 0f;
+                gameOverUI.Show();
             }
         }
     }
