@@ -9,3 +9,6 @@ Unity 6 기반 2D 모바일 서바이벌 게임 (학습/포트폴리오 프로�
 ## 진행 예정
 - 게임오버/재시작, HP/경험치 바
 - 오브젝트 풀링, Profiler 기반 최적화
+
+## Assets
+- Art: Kenney "Scribble Planes" (CC0) - https://kenney.nl/assets/scribble-planes
