@@ -90,3 +90,36 @@ Profiler 단독으로는 원인이 드러나지 않아, 구성 요소를 하나�
 ![after](docs/profiler_after.png)
 
 - 측정은 에디터 기준이며, 적 마릿수와 공격 on/off 조건 차이는 위에 명시한 대로임
+
+## 이슈 3: 총알 오브젝트 풀링 (학습/예방 목적)
+
+### 측정
+
+- 조건: 적 1000마리, fireInterval 0.05, 에디터
+- 풀링 전: 발사 프레임에 Instantiate 약 72B (0.03~0.08ms), 그래프에서 GC 스파이크는 관측되지 않음
+
+### 적용
+
+- UnityEngine.Pool.ObjectPool 기반 BulletPool
+- Bullet은 Destroy 대신 풀로 반환, 재사용 시 Init에서 상태(age, 방향) 초기화
+- 수명 타이머는 Destroy(gameObject, lifeTime) 대신 Update에서 직접 계산
+
+### 결과
+
+- Hierarchy의 Bullet(Clone) 수가 일정 수에서 멈추고, Instantiate는 초반에만 발생
+- GC 스파이크 변화는 없음 (풀링 전에도 없었음). PC 에디터 기준 효과는 미미
+
+### 이슈와 해결
+
+- 재생 종료 시 actionOnDestroy에서 MissingReferenceException 발생
+- 이미 파괴된 오브젝트에 접근하는 정리 순서 문제였고, null 체크로 해결
+
+### 판단
+
+- 현재 조건에서는 측정상 이득이 작아, 풀링 패턴 습득과 모바일 장시간 플레이 시 GC 안정성 확보가 목적
+- 적/젬 풀링은 Android 실기기 측정에서 GC 문제가 확인되면 적용 예정
+
+### 배운 점
+
+- 풀링은 재사용 시 상태 초기화가 핵심이고, 효과는 측정으로 확인해야 함
+- 생성자에 함수를 넘기는 방식은 람다식(델리게이트)을 사용
