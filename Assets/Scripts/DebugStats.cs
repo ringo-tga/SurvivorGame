@@ -11,7 +11,7 @@ public class DebugStats : MonoBehaviour
         fps = 1f / Time.unscaledDeltaTime;
 
         timer += Time.unscaledDeltaTime;
-        if (timer >= 0.5f)
+        if (timer >= 2f)
         {
             timer = 0f;
             enemyCount = GameObject.FindGameObjectsWithTag("Enemy").Length;

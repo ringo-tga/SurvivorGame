@@ -4,6 +4,7 @@ public class Bullet : MonoBehaviour
 {
     [SerializeField] private float speed = 10f;
     [SerializeField] private float lifeTime = 3f;
+    [SerializeField] private float hitRadius = 0.4f;
     private Vector2 direction;
 
     public void Init(Vector2 dir)
@@ -21,13 +22,11 @@ public class Bullet : MonoBehaviour
     void Update()
     {
         transform.Translate(direction * speed * Time.deltaTime, Space.World);
-    }
 
-    void OnTriggerEnter2D(Collider2D other)
-    {
-        if (other.CompareTag("Enemy"))
+        Transform target = EnemyManager.Instance.FindHit(transform.position, hitRadius);
+        if (target != null)
         {
-            other.GetComponent<EnemyHealth>().TakeDamage(1);
+            target.GetComponent<EnemyHealth>().TakeDamage(1);
             Destroy(gameObject);
         }
     }

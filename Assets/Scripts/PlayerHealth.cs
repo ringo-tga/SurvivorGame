@@ -15,19 +15,15 @@ public class PlayerHealth : MonoBehaviour
         hpBar.value = 1f;
     }
 
-    void OnTriggerStay2D(Collider2D other)
+    public void TakeDamage(int damage)
     {
-        if (other.CompareTag("Enemy"))
-        {
-            hp -= 1;
-            hpBar.value = (float)hp / maxHp;
-            //Debug.Log("HP: " + hp);
+        hp -= damage;
+        hpBar.value = (float)hp / maxHp;
 
-            if (hp <= 0)
-            {
-                Debug.Log("Game Over");
-                gameOverUI.Show();
-            }
+        if (hp <= 0)
+        {
+            Debug.Log("Game Over");
+            gameOverUI.Show();
         }
     }
 }

@@ -15,30 +15,12 @@ public class PlayerAttack : MonoBehaviour
         timer += Time.deltaTime;
         if (timer < fireInterval) return;
 
-        GameObject target = FindNearestEnemy();
+        Transform target = EnemyManager.Instance.FindNearest(transform.position, range);
         if (target == null) return;
 
         timer = 0f;
-        Vector2 dir = target.transform.position - transform.position;
+        Vector2 dir = target.position - transform.position;
         GameObject bullet = Instantiate(bulletPrefab, transform.position, Quaternion.identity);
         bullet.GetComponent<Bullet>().Init(dir);
-    }
-
-    GameObject FindNearestEnemy()
-    {
-        GameObject[] enemies = GameObject.FindGameObjectsWithTag("Enemy");
-        GameObject nearest = null;
-        float minDist = range;
-
-        foreach (GameObject e in enemies)
-        {
-            float dist = Vector2.Distance(transform.position, e.transform.position);
-            if (dist < minDist)
-            {
-                minDist = dist;
-                nearest = e;
-            }
-        }
-        return nearest;
     }
 }
