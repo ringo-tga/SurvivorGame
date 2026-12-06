@@ -109,6 +109,10 @@ Profiler 단독으로는 원인이 드러나지 않아, 구성 요소를 하나�
 - Hierarchy의 Bullet(Clone) 수가 일정 수에서 멈추고, Instantiate는 초반에만 발생
 - GC 스파이크 변화는 없음 (풀링 전에도 없었음). PC 에디터 기준 효과는 미미
 
+![pool before](docs/pool_bullet_before.png)
+
+![pool after](docs/pool_bullet_after.png)
+
 ### 이슈와 해결
 
 - 재생 종료 시 actionOnDestroy에서 MissingReferenceException 발생
