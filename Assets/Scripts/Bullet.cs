@@ -6,28 +6,34 @@ public class Bullet : MonoBehaviour
     [SerializeField] private float lifeTime = 3f;
     [SerializeField] private float hitRadius = 0.4f;
     private Vector2 direction;
+    private float age;
+    private BulletPool pool;
 
-    public void Init(Vector2 dir)
+    public void Init(Vector2 dir, BulletPool owner)
     {
+        pool = owner;
+        age = 0f;
         direction = dir.normalized;
         float angle = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg - 90f;
         transform.rotation = Quaternion.Euler(0, 0, angle);
     }
 
-    void Start()
-    {
-        Destroy(gameObject, lifeTime);
-    }
-
     void Update()
     {
+        age += Time.deltaTime;
+        if (age >= lifeTime)
+        {
+            pool.Release(this);
+            return;
+        }
+
         transform.Translate(direction * speed * Time.deltaTime, Space.World);
 
         Transform target = EnemyManager.Instance.FindHit(transform.position, hitRadius);
         if (target != null)
         {
             target.GetComponent<EnemyHealth>().TakeDamage(1);
-            Destroy(gameObject);
+            pool.Release(this);
         }
     }
 }

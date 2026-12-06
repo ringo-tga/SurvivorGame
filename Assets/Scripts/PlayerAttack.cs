@@ -2,7 +2,6 @@ using UnityEngine;
 
 public class PlayerAttack : MonoBehaviour
 {
-    [SerializeField] private GameObject bulletPrefab;
     [SerializeField] private float fireInterval = 0.5f;
     [SerializeField] private float range = 8f;
     private float timer;
@@ -20,7 +19,6 @@ public class PlayerAttack : MonoBehaviour
 
         timer = 0f;
         Vector2 dir = target.position - transform.position;
-        GameObject bullet = Instantiate(bulletPrefab, transform.position, Quaternion.identity);
-        bullet.GetComponent<Bullet>().Init(dir);
+        BulletPool.Instance.Get(transform.position, dir);
     }
 }
