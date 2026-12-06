@@ -43,6 +43,10 @@ Profiler 단독으로는 원인이 드러나지 않아, 구성 요소를 하나�
 | 이동 중 FPS | 약 30~38 | 163 (주사율 상한) |
 | 정지 중 FPS | 163 | 163 |
 
+![before](docs/before_38fps.png)
+
+![after](docs/after_163fps.png)
+
 ### 배운 점
 
 - Tag는 코드에서 상대를 구분하는 용도이고 물리 계산을 줄이지 못함
