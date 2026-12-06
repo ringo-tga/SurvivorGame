@@ -20,6 +20,9 @@ Unity 6 기반 2D 모바일 서바이벌 게임 (학습/포트폴리오 프로�
 - ScriptableObject 데이터화, 에디터 툴
 - Android 실기기 빌드 및 측정
 
+- 1000마리 겹침 시 물리 접촉 탐색 45ms → 거리 판정(EnemyManager) 0.15ms
+- 총알 오브젝트 풀링 적용 (효과는 실기기 측정으로 검증 예정)
+
 ## Assets
 
 - Art: Kenney "Scribble Planes" (CC0) - https://kenney.nl/assets/scribble-planes
