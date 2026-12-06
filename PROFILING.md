@@ -58,3 +58,35 @@ Profiler 단독으로는 원인이 드러나지 않아, 구성 요소를 하나�
 - 163fps는 주사율 상한이라 CPU ms 기준 비교를 추가할 예정
 - 에디터 기준 측정이며 Android 실기기 측정 예정
 - 예정 최적화: FindNearestEnemy 개선, 오브젝트 풀링
+
+## 이슈 2: 1000마리 겹침 이동 시 프레임 급락
+
+### 증상
+
+- 레이어 매트릭스 적용 후에도 적 1000마리가 한 점에 뭉쳐 이동하면 프레임이 한 자리수까지 하락
+
+### 분석
+
+- Profiler(에디터, 반전된 계층 구조) 기준 Physics2D.FindNewContacts 45.27ms (프레임 CPU 60.16ms의 75.2%)
+- Player 콜라이더 해제, 피격 콜백 제거, 공격 해제, 콜라이더 모양 변경은 효과 없음
+- Enemy 콜라이더를 끄면 해결되어 적 콜라이더가 비용의 원인임을 확인
+
+### 해결
+
+- 적의 Collider2D, Rigidbody2D 제거
+- EnemyManager가 적 리스트를 관리하고 sqrMagnitude 거리 비교로 피격, 총알 명중, 최근접 탐색 처리
+
+### 결과
+
+| 항목 | Before | After |
+|---|---|---|
+| 물리 접촉 탐색 | Physics2D.FindNewContacts 45.27ms | 상위 항목에서 사라짐 |
+| 거리 판정 | - | EnemyManager.Update 약 0.07~0.15ms |
+| 적 이동 | - | EnemyChase.Update 약 0.5ms (약 900회) |
+| 프레임 CPU | 60.16ms | 6.78 ~ 12.13ms (에디터 대기 포함) |
+
+![before](docs/profiler_before.png)
+
+![after](docs/profiler_after.png)
+
+- 측정은 에디터 기준이며, 적 마릿수와 공격 on/off 조건 차이는 위에 명시한 대로임
