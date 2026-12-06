@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 6820979456117214774}
   - component: {fileID: 2638860916482347569}
   - component: {fileID: 2449941320617710008}
-  m_Layer: 0
+  m_Layer: 13
   m_Name: ExpGem
   m_TagString: Gem
   m_Icon: {fileID: 0}

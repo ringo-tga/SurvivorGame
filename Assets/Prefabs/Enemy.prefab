@@ -14,7 +14,7 @@ GameObject:
   - component: {fileID: -3079538590934627175}
   - component: {fileID: 408175539339530380}
   - component: {fileID: 127739717371303996}
-  m_Layer: 0
+  m_Layer: 11
   m_Name: Enemy
   m_TagString: Enemy
   m_Icon: {fileID: 0}
@@ -121,7 +121,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 62f0d554ca43e5f4cabc49db02c8bf7b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyHealth
-  hp: 1
+  hp: 99999
   gemPrefab: {fileID: 3961187569035472950, guid: 4ed6b45558aefc040a63691764e31e93, type: 3}
 --- !u!61 &408175539339530380
 BoxCollider2D:
