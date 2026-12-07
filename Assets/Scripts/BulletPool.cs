@@ -20,11 +20,11 @@ public class BulletPool : MonoBehaviour
             maxSize: 1000);
     }
 
-    public Bullet Get(Vector2 pos, Vector2 dir)
+    public Bullet Get(Vector2 pos, Vector2 dir, int damage)
     {
         Bullet b = pool.Get();
         b.transform.position = pos;
-        b.Init(dir, this);
+        b.Init(dir, this, damage);
         return b;
     }
 

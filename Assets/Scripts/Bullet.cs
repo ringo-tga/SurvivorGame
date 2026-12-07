@@ -7,11 +7,13 @@ public class Bullet : MonoBehaviour
     [SerializeField] private float hitRadius = 0.4f;
     private Vector2 direction;
     private float age;
+    private int damage;
     private BulletPool pool;
 
-    public void Init(Vector2 dir, BulletPool owner)
+    public void Init(Vector2 dir, BulletPool owner, int dmg)
     {
         pool = owner;
+        damage = dmg;
         age = 0f;
         direction = dir.normalized;
         float angle = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg - 90f;
@@ -32,7 +34,7 @@ public class Bullet : MonoBehaviour
         Transform target = EnemyManager.Instance.FindHit(transform.position, hitRadius);
         if (target != null)
         {
-            target.GetComponent<EnemyHealth>().TakeDamage(1);
+            target.GetComponent<EnemyHealth>().TakeDamage(damage);
             pool.Release(this);
         }
     }

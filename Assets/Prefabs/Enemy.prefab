@@ -120,5 +120,5 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 62f0d554ca43e5f4cabc49db02c8bf7b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyHealth
-  hp: 99999
+  hp: 3
   gemPrefab: {fileID: 3961187569035472950, guid: 4ed6b45558aefc040a63691764e31e93, type: 3}

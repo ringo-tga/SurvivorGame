@@ -5,25 +5,33 @@ public class LevelUpUI : MonoBehaviour
 {
     [SerializeField] private GameObject panel;
     [SerializeField] private PlayerAttack playerAttack;
-    [SerializeField] private PlayerMove playerMove;
     [SerializeField] private TMP_Text[] optionTexts;
+    [SerializeField] private UpgradeData[] upgrades;
 
     public void Show()
     {
         panel.SetActive(true);
         Time.timeScale = 0f;
-        optionTexts[0].text = "Attack Speed +20%";
-        optionTexts[1].text = "Move Speed +20%";
-        optionTexts[2].text = "Range +2";
+
+        for (int i = 0; i < optionTexts.Length && i < upgrades.Length; i++)
+            optionTexts[i].text = upgrades[i].title;
     }
 
     public void Select(int index)
     {
-        if (index == 0) playerAttack.UpgradeFireRate();
-        else if (index == 1) playerMove.UpgradeSpeed();
-        else playerAttack.UpgradeRange();
-
+        Apply(upgrades[index]);
         panel.SetActive(false);
         Time.timeScale = 1f;
+    }
+
+    void Apply(UpgradeData u)
+    {
+        Debug.Log($"Apply: {u.title}, type={u.type}, value={u.value}");
+        switch (u.type)
+        {
+            case UpgradeType.FireRate: playerAttack.MultiplyFireInterval(u.value); break;
+            case UpgradeType.Damage: playerAttack.AddDamage((int)u.value); break;
+            case UpgradeType.ProjectileCount: playerAttack.AddProjectiles((int)u.value); break;
+        }
     }
 }

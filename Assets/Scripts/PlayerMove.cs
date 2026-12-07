@@ -5,9 +5,7 @@ public class PlayerMove : MonoBehaviour
 {
     [SerializeField] private float speed = 5f;
     [SerializeField] private float rotateSpeed = 720f;
-
-    public void UpgradeSpeed() { speed *= 1.2f; }
-
+    public void MultiplySpeed(float m) { speed *= m; }
     void Update()
     {
         Vector2 input = Vector2.zero;
