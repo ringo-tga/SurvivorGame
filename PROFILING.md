@@ -174,6 +174,6 @@ Profiler 단독으로는 원인이 드러나지 않아, 구성 요소를 하나�
 ### 한계
 
 - 마릿수 5000 초과, 장시간 발열 측정은 미실시
-- 기본 모바일 30fps 제한을 targetFrameRate로 해제 후 측정
+- 기본 모바일 30fps 제한을 targetFrameRate로 해제 후 60fps로 측정
 
 </details>
