@@ -127,3 +127,33 @@ Profiler 단독으로는 원인이 드러나지 않아, 구성 요소를 하나�
 
 - 풀링은 재사용 시 상태 초기화가 핵심이고, 효과는 측정으로 확인해야 함
 - 생성자에 함수를 넘기는 방식은 람다식(델리게이트)을 사용
+
+## 이슈 4: 모바일 실기기 측정 (SM-S908N)
+
+### 조건
+
+- Development Build, IL2CPP, ARM64, targetFrameRate 60
+- 공격 on, 플레이어 무적, 터치 이동
+- Profiler 연결: Wi-Fi/유선 혼합 환경이라 adb forward tcp:55000 사용
+
+### 결과
+
+| 마릿수 | 상태 | FPS | EnemyChase.Update |
+|---|---|---|---|
+| 1000 | 뭉침/이동 | 60 고정 | 0.56ms |
+| 5000 | 이동 | 대체로 60, 간헐 스파이크 | 약 4ms |
+
+![mobile 1000](docs/mobile_1000.png)
+
+![mobile 5000](docs/mobile_5000.png)
+
+### 분석
+
+- 병목 1순위는 EnemyChase.Update (마릿수에 비례)
+- 간헐 스파이크 프레임은 Semaphore.WaitForSignal 대기가 약 60%이고 게임 코드는 평소와 동일
+- 스파이크는 코드가 아닌 대기에서 발생한 것으로 판단 (기기/렌더 스레드 변동 추정)
+
+### 한계
+
+- 마릿수 5000 초과, 장시간 발열 측정은 미실시
+- 기본 모바일 30fps 제한을 targetFrameRate로 해제 후 측정
