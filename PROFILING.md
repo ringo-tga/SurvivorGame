@@ -9,10 +9,10 @@ Unity 6 서바이벌 게임의 성능 문제를 측정, 분석, 개선한 기록
 - 공통 조건: 적 200마리 고정, 플레이어 무적, 공격 on
 - 측정 도구: DebugStats (Enemies, FPS 표시), Unity Profiler
 
+## 이슈 목록
+
 <details>
 <summary><b>이슈 1: 적이 겹쳐 이동할 때 프레임 급락</b></summary>
-
-## 이슈 목록
 
 ## 이슈 1: 적이 겹쳐 이동할 때 프레임 급락
 
