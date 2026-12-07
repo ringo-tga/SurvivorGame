@@ -523,6 +523,7 @@ GameObject:
   - component: {fileID: 265593806}
   - component: {fileID: 265593805}
   - component: {fileID: 265593807}
+  - component: {fileID: 265593808}
   m_Layer: 0
   m_Name: Triangle
   m_TagString: Untagged
@@ -617,6 +618,18 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: dc24e7c4f94dd0e408e134cc37ff5e99, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DebugStats
+--- !u!114 &265593808
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 265593804}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bfc0fb849c64e9f4c845daef647e630d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FrameRateSetup
 --- !u!1 &458311224
 GameObject:
   m_ObjectHideFlags: 0
@@ -2286,7 +2299,7 @@ MonoBehaviour:
   player: {fileID: 560311206}
   spawnInterval: 0.1
   spawnRadius: 12
-  maxEnemies: 1000
+  maxEnemies: 5000
   batchSize: 50
 --- !u!1 &1397071312
 GameObject:
