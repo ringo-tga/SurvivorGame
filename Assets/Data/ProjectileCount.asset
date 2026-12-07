@@ -13,5 +13,5 @@ MonoBehaviour:
   m_Name: ProjectileCount
   m_EditorClassIdentifier: Assembly-CSharp::UpgradeData
   title: Projectiles +1
-  type: 0
+  type: 2
   value: 1

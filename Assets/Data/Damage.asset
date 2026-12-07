@@ -13,5 +13,5 @@ MonoBehaviour:
   m_Name: Damage
   m_EditorClassIdentifier: Assembly-CSharp::UpgradeData
   title: Damage +1
-  type: 0
+  type: 1
   value: 1

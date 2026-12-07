@@ -1252,7 +1252,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 94e0e81ac7362dc4e89d7a58f2b0b89d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerHealth
-  maxHp: 9999999
+  maxHp: 100
   gameOverUI: {fileID: 138530642}
   hpBar: {fileID: 856638935}
 --- !u!114 &560311211
@@ -1267,7 +1267,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e29a635d5f1fd914ebcd8a43c46396d3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerAttack
-  fireInterval: 0.1
+  fireInterval: 0.5
   range: 8
   spreadAngle: 10
 --- !u!114 &560311212
@@ -2301,10 +2301,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::EnemySpawner
   enemyPrefab: {fileID: 2527280666496325186, guid: 5a9e293950d40ad479d6208d1a179ab4, type: 3}
   player: {fileID: 560311206}
-  spawnInterval: 5
+  waveData: {fileID: 11400000, guid: 48cd6055a93228b459b52df2ca9590d2, type: 2}
   spawnRadius: 12
-  maxEnemies: 1000
-  batchSize: 10
+  maxAlive: 2000
 --- !u!1 &1397071312
 GameObject:
   m_ObjectHideFlags: 0

@@ -18,6 +18,8 @@ public class EnemyChase : MonoBehaviour
             EnemyManager.Instance.Unregister(transform);
     }
 
+    public void SetSpeedMultiplier(float m) { speed *= m; }
+
     void Update()
     {
         Vector2 pos = transform.position;

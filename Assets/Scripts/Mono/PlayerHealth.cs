@@ -3,7 +3,7 @@ using UnityEngine.UI;
 
 public class PlayerHealth : MonoBehaviour
 {
-    [SerializeField] private int maxHp = 99999999; //100
+    [SerializeField] private int maxHp = 100; //100
     [SerializeField] private GameOverUI gameOverUI;
     [SerializeField] private Slider hpBar;
 
