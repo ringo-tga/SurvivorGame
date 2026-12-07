@@ -65,7 +65,7 @@ Profiler 단독으로는 원인이 드러나지 않아, 구성 요소를 하나�
 </details>
 
 <details>
-<summary><b>이슈 1: 적이 겹쳐 이동할 때 프레임 급락</b></summary>
+<summary><b>이슈 2: 1000마리 겹침 이동 시 프레임 급락</b></summary>
 
 ## 이슈 2: 1000마리 겹침 이동 시 프레임 급락
 
@@ -102,7 +102,7 @@ Profiler 단독으로는 원인이 드러나지 않아, 구성 요소를 하나�
 </details>
 
 <details>
-<summary><b>이슈 1: 적이 겹쳐 이동할 때 프레임 급락</b></summary>
+<summary><b>이슈 3: 총알 오브젝트 풀링 (학습/예방 목적)</b></summary>
 
 ## 이슈 3: 총알 오브젝트 풀링 (학습/예방 목적)
 
@@ -144,7 +144,7 @@ Profiler 단독으로는 원인이 드러나지 않아, 구성 요소를 하나�
 </details>
 
 <details>
-<summary><b>이슈 1: 적이 겹쳐 이동할 때 프레임 급락</b></summary>
+<summary><b>이슈 4: 모바일 실기기 측정 (SM-S908N)</b></summary>
 
 ## 이슈 4: 모바일 실기기 측정 (SM-S908N)
 
