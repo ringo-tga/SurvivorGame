@@ -1262,7 +1262,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 560311204}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: e29a635d5f1fd914ebcd8a43c46396d3, type: 3}
   m_Name: 
@@ -1985,6 +1985,10 @@ MonoBehaviour:
   playerHealth: {fileID: 560311210}
   hitRadius: 0.5
   hitCooldown: 0.5
+  damagePerEnemy: 1
+  cellSize: 1
+  minDist: 0.6
+  pushStrength: 4
 --- !u!1 &1198596805
 GameObject:
   m_ObjectHideFlags: 0

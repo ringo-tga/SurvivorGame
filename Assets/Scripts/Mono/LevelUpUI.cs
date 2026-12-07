@@ -26,7 +26,7 @@ public class LevelUpUI : MonoBehaviour
 
     void Apply(UpgradeData u)
     {
-        Debug.Log($"Apply: {u.title}, type={u.type}, value={u.value}");
+        //Debug.Log($"Apply: {u.title}, type={u.type}, value={u.value}");
         switch (u.type)
         {
             case UpgradeType.FireRate: playerAttack.MultiplyFireInterval(u.value); break;

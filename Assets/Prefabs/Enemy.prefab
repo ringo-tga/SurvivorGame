@@ -108,6 +108,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::EnemyChase
   speed: 2
   rotateSpeed: 300
+  stopDistance: 0.5
 --- !u!114 &-3079538590934627175
 MonoBehaviour:
   m_ObjectHideFlags: 0

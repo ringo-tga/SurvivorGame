@@ -4,6 +4,8 @@ public class EnemyChase : MonoBehaviour
 {
     [SerializeField] private float speed = 2f;
     [SerializeField] private float rotateSpeed = 300f;
+    [SerializeField] private float stopDistance = .02f;
+
     private Transform player;
 
     void Start()
@@ -23,12 +25,31 @@ public class EnemyChase : MonoBehaviour
     void Update()
     {
         Vector2 pos = transform.position;
-        Vector2 dir = (Vector2)player.position - pos;
+        Vector2 playerPos = player.position;
 
-        transform.position = Vector2.MoveTowards(pos, player.position, speed * Time.deltaTime);
+        // 플레이어 방향과 거리 계산
+        Vector2 dir = playerPos - pos;
+        float distance = dir.magnitude;
 
-        float angle = Mathf.Atan2(dir.y, dir.x) * Mathf.Rad2Deg - 90f;
-        float z = Mathf.MoveTowardsAngle(transform.eulerAngles.z, angle, rotateSpeed * Time.deltaTime);
+        // 일정 거리보다 멀면 플레이어 방향으로 이동
+        if (distance > stopDistance)
+        {
+            transform.position = Vector2.MoveTowards(
+                pos,
+                playerPos,
+                speed * Time.deltaTime
+            );
+        }
+
+        // 플레이어 방향을 바라보도록 회전
+        float ang = Mathf.Atan2(dir.y, dir.x) * Mathf.Rad2Deg - 90f;
+
+        float z = Mathf.MoveTowardsAngle(
+            transform.eulerAngles.z,
+            ang,
+            rotateSpeed * Time.deltaTime
+        );
+
         transform.rotation = Quaternion.Euler(0, 0, z);
     }
 }
