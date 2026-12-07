@@ -179,3 +179,53 @@ Profiler 단독으로는 원인이 드러나지 않아, 구성 요소를 하나�
 - 기본 모바일 30fps 제한을 targetFrameRate로 해제 후 60fps로 측정
 
 </details>
+
+<details>
+<summary><b>이슈 5: 에디터 FPS 요동 원인 분리</b></summary>
+
+### 증상
+
+- 코드 최적화 후에도 에디터에서 FPS가 수백 단위로 요동하고 체감 끊김이 있었음
+
+### 분석
+
+- Profiler: WaitForLastPresentation(GPU 대기)이 80% 이상, 게임 코드 비용은 상위에 없음
+- 모든 오브젝트를 비활성화한 빈 씬에서도 동일하게 요동
+- Game 뷰 VSync ON에서 140~160fps로 안정
+- targetFrameRate 값을 바꾸면 그 값 근처에서 움직임
+- 모바일용으로 60을 설정한 뒤 스크립트를 꺼도 값이 유지되는 것으로 관찰됨 (전역 상태로 추정)
+
+### 해결
+
+- 에디터 측정은 Game 뷰 VSync ON 기준으로 고정
+- FrameRateSetup은 #if UNITY_ANDROID && !UNITY_EDITOR로 감싸 안드로이드 실기기에서만 적용
+
+### 배운 점
+
+- Application.targetFrameRate, vSyncCount는 컴포넌트가 아닌 전역 설정이라 스크립트 on/off로 되돌려지지 않음
+- 숫자가 요동하면 빈 씬 실험으로 환경 변수와 코드 변수를 분리할 것
+
+</details>
+
+<details>
+<summary><b>이슈 6: 적 겹침 방지 (분리 로직)</b></summary>
+
+### 문제
+
+- 콜라이더를 제거한 뒤 적이 한 점에 완전히 겹쳐 한 마리처럼 보임, 플레이어 중심까지 파고듦
+
+### 해결
+
+- 적 개체마다 stopDistance를 랜덤(1.0~2.5)으로 두어 플레이어 둘레에 두께 있는 링 형태로 정지
+- EnemyManager에서 공간 해시 그리드(셀 크기 1)로 인접 셀의 적만 검사해 겹치면 서로 밀어냄 (O(N²) 회피)
+- 피격은 닿은 적 수에 비례해 피해 (쿨타임당 1회 합산)
+
+### 결과
+
+- 성능 영향 거의 없음 (Profiler 확인), 겹치지 않으면서 밀집하는 느낌 구현
+
+### 배운 점
+
+- 물리 쌍 계산을 제거하면 겹침 처리를 직접 설계해야 하며, 공간 분할로 비용을 통제할 수 있음
+
+</details>
